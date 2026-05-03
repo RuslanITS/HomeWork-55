@@ -1,4 +1,5 @@
-import type {CellProps} from "../types";
+import type { CellProps } from "../../types";
+import './Cell.css'
 
 const Cell = ({item, onClick}: CellProps) => {
   return (

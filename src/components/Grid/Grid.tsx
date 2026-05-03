@@ -1,7 +1,8 @@
-import Cell from './Cell';
-import type { GridProps } from '../types';
+import type { GridProps } from '../../types';
+import Cell from "../Cell/Cell.tsx";
+import './Grid.css';
 
-const Grid = ({ items, onCellClick }: GridProps) => {
+const Grid = ({items, onCellClick}: GridProps) => {
   return (
     <div className="grid">
       {items.map(item => (

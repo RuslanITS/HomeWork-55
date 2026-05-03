@@ -1,9 +1,8 @@
-import './App.css';
 import { useState } from 'react';
-import Grid from './components/Grid';
-import Tries from './components/Tries';
-import ResetButton from './components/ResetButton';
-import type {Item} from "./types";
+import Grid from './components/Grid/Grid.tsx';
+import ResetButton from './components/ResetButton/ResetButton.tsx'
+import Tries from './components/Tries/Tries.tsx';
+import type { Item } from "./types";
 
 const App = () => {
 
@@ -61,7 +60,7 @@ const App = () => {
 
       <Tries tries={tries} />
 
-      {found && <p>Мина найдена!</p>}
+      {found && <p className={'found-P'}>Мина найдена!</p>}
 
       <ResetButton onReset={handleReset} />
     </div>
