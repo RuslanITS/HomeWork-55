@@ -1,11 +1,9 @@
 import './App.css';
 import { useState } from 'react';
-
-type Item = {
-  id: number;
-  hasItem: boolean;
-  clicked: boolean;
-};
+import Grid from './components/Grid';
+import Tries from './components/Tries';
+import ResetButton from './components/ResetButton';
+import type {Item} from "./types";
 
 const App = () => {
 
@@ -58,29 +56,16 @@ const App = () => {
   };
 
   return (
-    <div className={'container'}>
-      <div className="grid">
-        {items.map(item => (
-          <div
-            key={item.id}
-            onClick={() => handleClick(item.id)}
-            className={item.clicked ? 'cell active' : 'cell'}
-          >
-            {item.clicked && item.hasItem && 'X'}
-            {item.clicked && !item.hasItem && ' '}
-          </div>
-        ))}
-      </div>
+    <div className="container">
+      <Grid items={items} onCellClick={handleClick} />
 
-      <p>Tries: {tries}</p>
+      <Tries tries={tries} />
 
-      {found && <p>Мина Найдена!</p>}
+      {found && <p>Мина найдена!</p>}
 
-      <button
-        className={'reset-button'}
-        onClick={handleReset}>
-        Reset</button>
+      <ResetButton onReset={handleReset} />
     </div>
   );
 };
+
 export default App;
